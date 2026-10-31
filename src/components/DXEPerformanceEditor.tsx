@@ -18,7 +18,7 @@ export function DEXPerformanceEditor(props: {
   ///// UI
 
   return (
-    <Group justify='flex-start' align='top' gap='xl' grow={true}>
+    <Group justify='flex-start' align='top' gap='xl' grow={false}>
       <Stack>
         <Title order={2}>Performance Parameters</Title>
 

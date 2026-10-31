@@ -108,7 +108,7 @@ export function DXEVoiceEditor(props: {
       </Button>
     </Group>
 
-    <Group justify='flex-start' align='top' gap='xl' grow={true}>
+    <Group justify='flex-start' align='top' gap='xl' grow={false}>
 
       <Stack className='commonEditor'>
         <Title order={2}>Common</Title>

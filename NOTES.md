@@ -1,5 +1,11 @@
 # DX Edit
 
+## Bugs / Cleanup
+
+- [x] Horizontal alignment on Performance and Voice Edit tabs
+- [ ] Add black background (rounded) for algorithm diagram
+
+
 ## TODO
 
 - [x] Ensure WebMIDI works with FF linux (snap or deb)
@@ -24,7 +30,8 @@
 - [ ] Algorithm structure chart: levels, freq, feedback, EGs. Select/solo/mute.
 - [ ] Responsive UI (Group)
 - [x] Implement history/undo/redo.
-- [ ] Config: Add instructions for setting up DX7 (and other devices)
+- [ ] Doc: Add instructions for setting up DX7 (and other devices)
+- [ ] Doc: Add interactive help/documentation for editor and settings
 - [ ] UI: Create own icons for tabs etc.
 - [ ] UI: Fix color scheme
 - [ ] UI: Fix spacing, ensure works on various devices
@@ -36,6 +43,8 @@
 - [ ] Visualize LFO, Keyboard Level Scaling
 - [ ] Env Editor: Show values in actual units (dB, seconds)
 - [x] Env Editor: Support Rate/Level envelopes (prefs)
+- [ ] Env Editor: Also support ASDR (where possible)
+- [ ] Env Editor: Presets (with icon, should count as single undo step)
 - [x] Librarian: List banks and voices (local storage / indexedDB)
 - [x] Librarian: Drag-and-drop files
 - [x] Librarian: Edit selected
