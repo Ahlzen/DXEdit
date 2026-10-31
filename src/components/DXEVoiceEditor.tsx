@@ -126,12 +126,14 @@ export function DXEVoiceEditor(props: {
         
         <Space h='md'/>
 
-        <DXEAlgorithmDiagram
-          algNumber={props.data.getCommonValue('Algorithm')+1}
-          isFixedWidth={true}
-          currentOp={currentOp}
-          enabledOps={enabledOps}
-          hasLabels={true} />
+        <div className='algorithmDiagramWrapper'>
+          <DXEAlgorithmDiagram
+            algNumber={props.data.getCommonValue('Algorithm')+1}
+            isFixedWidth={false}
+            currentOp={currentOp}
+            enabledOps={enabledOps}
+            hasLabels={true} />
+        </div>
         <Group>
           <DXESlider
             title="Algorithm"

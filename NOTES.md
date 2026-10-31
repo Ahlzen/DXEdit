@@ -3,7 +3,7 @@
 ## Bugs / Cleanup
 
 - [x] Horizontal alignment on Performance and Voice Edit tabs
-- [ ] Add black background (rounded) for algorithm diagram
+- [x] Add black background (rounded, centered) for algorithm diagram
 
 
 ## TODO
