@@ -1,5 +1,5 @@
 import '@mantine/core/styles.css';
-import { MantineProvider, Tabs } from '@mantine/core';
+import { MantineProvider, AppShell, Tabs, Group, Checkbox, useAppShellResize } from '@mantine/core';
 import { GearIcon, FadersHorizontalIcon, PianoKeysIcon, FilesIcon } from '@phosphor-icons/react';
 import { theme } from '../theme.tsx';
 
@@ -38,6 +38,9 @@ export default function App()
 
   // App state
   const [activeTab, setActiveTab] = useState<string|null>('settings');
+  const [guideVisible, setGuideVisible] = useState<boolean>(false);
+  const [guideHtml, setGuideHtml] = useState<Record<string, string>>({});
+  const [currentHelpSection, setCurrentHelpSection] = useState<string|null>(null);
 
   // Voice editor state
   const [isTimeEgMode, setIsTimeEgMode] = useState<boolean>(
@@ -53,7 +56,7 @@ export default function App()
   const [selectedVoiceId, setSelectedVoiceId] = useState<number|null>(null);
   const [selectedBankId, setSelectedBankId] = useState<number|null>(null);
 
-  
+  // Initialize MIDI
   useEffect(() => {
     if (!midi.current.isInitialized) {
       midi.current.initialize(true,
@@ -78,6 +81,24 @@ export default function App()
       );
     }
   });
+
+  // Load and parse guide HTML content
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}guide.html`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Could not load guide: ${response.status}`);
+        return response.text();
+      })
+      .then((text) => {
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const sections = Object.fromEntries(
+          Array.from(doc.querySelectorAll('[id]'))
+            .map((el) => [el.id, el.innerHTML])
+        );
+        setGuideHtml(sections);
+      })
+      .catch((error) => console.error(error));
+  }, []);
   
 
   ///// UI event handlers
@@ -112,6 +133,19 @@ export default function App()
     setMidiChannel(channel);
     prefs.current.setPrefs('midiChannel', channel);
     voiceEditor.current.setMidiChannel(channel);
+  }
+
+  function handleActiveTabChanged(tab: string|null) {
+    setActiveTab(tab);
+    setCurrentHelpSection(tab);
+  }
+
+  function handleOpenHelpSection(sectionId: string|null) {
+    setCurrentHelpSection(sectionId);
+    if (sectionId !== null) {
+      setGuideVisible(true);
+    }
+    console.log("App: handleOpenHelpSection(): " + sectionId);
   }
 
   async function handleDroppedFiles(files: FileList) {
@@ -243,6 +277,10 @@ export default function App()
   }
 
 
+  const appShellResizer = useAppShellResize({
+    aside: { min: 100, max: 1000 },
+  });
+
   return (
     <MantineProvider
       theme={theme}
@@ -265,76 +303,95 @@ export default function App()
         void handleDroppedFiles(event.dataTransfer.files);
       }} >
 
-    <Tabs value={activeTab} onChange={setActiveTab}>
+    <AppShell
+      padding={0}
+      aside={{ width: 400, breakpoint: 'sm', collapsed: { desktop: !guideVisible, mobile: !guideVisible } }}
+      resize={appShellResizer} >
 
-      <Tabs.List>
-        <Tabs.Tab value="settings" leftSection={<GearIcon size={16} />}>
-          Settings
-        </Tabs.Tab>
-        <Tabs.Tab value="performance" leftSection={<PianoKeysIcon size={16} />}>
-          Performance Parameters
-        </Tabs.Tab>
-        <Tabs.Tab value="edit" leftSection={<FadersHorizontalIcon size={16} />}>
-          Voice Editor
-        </Tabs.Tab>
-        <Tabs.Tab value="librarian" leftSection={<FilesIcon size={16} />}>
-          Librarian
-        </Tabs.Tab>
-      </Tabs.List>
+    <Tabs value={activeTab} onChange={handleActiveTabChanged} keepMounted={false}>
 
-      <Tabs.Panel value="settings">
-        <DXEConfigEditor
-          midi={midi.current}
-          prefs={prefs.current}
-          midiInPortNames={midiInPortNames}
-          midiOutPortNames={midiOutPortNames}
-          midiIn={midiIn}
-          midiOut={midiOut}
-          controllerIn={controllerIn}
-          midiChannel={midiChannel}
-          isTimeEgMode={isTimeEgMode}
-          onMidiInChanged={handleMidiInChanged}
-          onMidiOutChanged={handleMidiOutChanged}
-          onControllerInChanged={handleControllerInChanged}
-          onMidiChannelChanged={handleMidiChannelChanged}
-          onEgModeChanged={handleEgModeChanged}
+      <AppShell.Main>
+      
+        <Group>
+          <Tabs.List>
+            <Tabs.Tab value="settings" leftSection={<GearIcon size={16} />}>
+              Settings
+            </Tabs.Tab>
+            <Tabs.Tab value="performance" leftSection={<PianoKeysIcon size={16} />}>
+              Performance Parameters
+            </Tabs.Tab>
+            <Tabs.Tab value="edit" leftSection={<FadersHorizontalIcon size={16} />}>
+              Voice Editor
+            </Tabs.Tab>
+            <Tabs.Tab value="librarian" leftSection={<FilesIcon size={16} />}>
+              Librarian
+            </Tabs.Tab>
+          </Tabs.List>
+
+          <Checkbox label="Show Guide" checked={guideVisible} ml="auto" onChange={(event) => {setGuideVisible(event.currentTarget.checked)}} />
+        </Group> 
+
+        <Tabs.Panel value="settings">
+          <DXEConfigEditor
+            midi={midi.current}
+            prefs={prefs.current}
+            midiInPortNames={midiInPortNames}
+            midiOutPortNames={midiOutPortNames}
+            midiIn={midiIn}
+            midiOut={midiOut}
+            controllerIn={controllerIn}
+            midiChannel={midiChannel}
+            isTimeEgMode={isTimeEgMode}
+            onMidiInChanged={handleMidiInChanged}
+            onMidiOutChanged={handleMidiOutChanged}
+            onControllerInChanged={handleControllerInChanged}
+            onMidiChannelChanged={handleMidiChannelChanged}
+            onEgModeChanged={handleEgModeChanged}
+            onOpenHelpSection={handleOpenHelpSection} 
+            />
+        </Tabs.Panel>
+
+        <Tabs.Panel value="performance">
+          <DEXPerformanceEditor
+            midi={midi.current}
+            midiChannel={midiChannel}
+            perfParams={perfParams}
+            onPerfParamsChanged={setPerfParams} />
+        </Tabs.Panel>
+
+        <Tabs.Panel value="edit">
+          <DXEVoiceEditor
+            isTimeEgMode={isTimeEgMode}
+            data={currentVoiceData}
+            editor={voiceEditor.current} />
+        </Tabs.Panel>
+
+        <Tabs.Panel value="librarian">
+          <DXELibrarian
+            midiChannel={midiChannel}
+            selectedVoiceId={selectedVoiceId}
+            selectedBankId={selectedBankId}
+            sendMidiFunc={handleSendMidi}
+            onVoiceSelected={handleVoiceSelected}
+            onVoiceEdit={handleVoiceEdit}
+            onVoiceDownload={handleVoiceDownload}
+            onBankSelected={handleBankSelected}
+            onBankSend={handleBankSend}
+            onBankDownload={handleBankDownload} 
           />
-      </Tabs.Panel>
+        </Tabs.Panel>
+      </AppShell.Main>
 
-      <Tabs.Panel value="performance">
-        <DEXPerformanceEditor
-          midi={midi.current}
-          midiChannel={midiChannel}
-          perfParams={perfParams}
-          onPerfParamsChanged={setPerfParams} />
-      </Tabs.Panel>
-
-      <Tabs.Panel value="edit">
-        <DXEVoiceEditor
-          isTimeEgMode={isTimeEgMode}
-          data={currentVoiceData}
-          editor={voiceEditor.current} />
-      </Tabs.Panel>
-
-      <Tabs.Panel value="librarian">
-        <DXELibrarian
-          midiChannel={midiChannel}
-          selectedVoiceId={selectedVoiceId}
-          selectedBankId={selectedBankId}
-          sendMidiFunc={handleSendMidi}
-          onVoiceSelected={handleVoiceSelected}
-          onVoiceEdit={handleVoiceEdit}
-          onVoiceDownload={handleVoiceDownload}
-          onBankSelected={handleBankSelected}
-          onBankSend={handleBankSend}
-          onBankDownload={handleBankDownload} 
-         />
-      </Tabs.Panel>
+      <AppShell.Aside>
+        <div
+          className="aside-content guide"
+          dangerouslySetInnerHTML={{
+            __html: guideHtml[currentHelpSection ?? ''] ?? '<p>No guide for this section.</p>'}} />
+      </AppShell.Aside>     
 
     </Tabs>
+    </AppShell>
     </div>
     </MantineProvider>
   );
 }
-
-

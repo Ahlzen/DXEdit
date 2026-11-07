@@ -1,0 +1,198 @@
+<section id="settingUpDX7">
+  <h1>Setting up the DX7</h1>
+  <p>
+    After turning on the DX7, it must be configured to send and receive
+    System Exclusive (Sysex) MIDI messages, use the correct MIDI channel,
+    and (optionally) to allow overwriting voice data in
+    internal memory and/or on cartridges.
+  </p>
+  <h2>Enabling System Exclusive</h2>
+  <ol>
+    <li>To enable System Exclusive (referred to as "System Info" on the DX7), press
+      <div class="buttons">
+        <div class="dx7button brown">
+          <div class="top">FUNCTION</div>
+          <div class="main char">SPACE</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+        <div class="dx7button green">
+          <div class="top">FEEDBACK</div>
+          <div class="main">8</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+        <div class="dx7button green">
+          <div class="top">FEEDBACK</div>
+          <div class="main">8</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      The display now shows
+      <div class="lcd">
+        FUNCTION CONTROL<br>
+        SYS INFO UNAVAIL
+      </div>
+    </li>
+    <li>
+      Enable System Exclusive by pressing
+      <div class="buttons">
+        <div class="dx7button green">
+          <div class="top">YES</div>
+          <div class="main">+1  &rarr;</div>
+          <div class="top">ON</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      The display now shows
+      <div class="lcd">
+        FUNCTION CONTROL<br>
+        SYS INFO AVAIL
+      </div>
+      You're done. The DX7 can now receive Sysex data
+      from a computer or other device. It will also
+      send the current voice data when a new voice is
+      selected.
+    </li>
+  </ol>
+
+  <h2>Setting the MIDI channel</h2>
+  <p>
+    System Exclusive messages for the DX7 are sent
+    on a specific MIDI channel.
+    Though likely you won't need
+    it, this is to allow more than one device - even
+    more than one DX7 - to be controlled from
+    one set of MIDI ports.
+  </p>
+  <p>
+    For editing to work, the editor (like DX Edit)
+    and the DX7 must be set to the same MIDI channel.
+    It does not matter which channel is used, as long as both
+    match.
+  </p>
+  <ol>
+    <li>
+      To verify or change the MIDI channel, press
+      <div class="buttons">
+        <div class="dx7button brown">
+          <div class="top">FUNCTION</div>
+          <div class="main char">SPACE</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+        <div class="dx7button green">
+          <div class="top">FEEDBACK</div>
+          <div class="main">8</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      The display now shows
+      <div class="lcd">
+        FUNCTION CONTROL<br>
+        MIDI CH = 1
+      </div>
+      (or whichever MIDI channel the DX7 is set to)
+    </li>
+    <li>
+      You can change the MIDI channel by pressing
+      <div class="buttons">
+        <div class="dx7button green">
+          <div class="top">YES</div>
+          <div class="main">+1  &rarr;</div>
+          <div class="top">ON</div>
+        </div>
+        and
+        <div class="dx7button green">
+          <div class="top">NO</div>
+          <div class="main">-1  &larr;</div>
+          <div class="top">OFF</div>
+        </div>
+      </div>
+      The default MIDI channel is 1.
+    </li>
+    <li>
+      Make sure the same MIDI channel is set in DX Edit,
+      under the Settings tab.
+    </li>
+  </ol>
+  
+  <h2>Turning off memory protection</h2>
+  <p>
+    By default, the DX7's internal (and cartridge) memory is
+    write-protected. To save voices that have been edited,
+    you need to turn off memory protection.
+  </p>
+  <ol>
+    <li>
+      Press
+      <div class="buttons">
+        <div class="dx7button green">
+          <div class="top">MEMORY PROTECT<br>INTERNAL</div>
+          <div class="main char">X</div>
+          <div class="bottom">&nbsp;</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      The display shows
+      <div class="lcd">
+        MEMORY PROTECT<br>
+        INTERNAL ON
+      </div>
+    </li>
+    <li>
+      Turn off memory protection by pressing
+      <div class="buttons">
+        <div class="dx7button green">
+          <div class="top">NO</div>
+          <div class="main">-1  &larr;</div>
+          <div class="top">OFF</div>
+        </div>
+      </div>
+    </li>
+    <li>
+      The display now shows
+      <div class="lcd">
+        MEMORY PROTECT<br>
+        INTERNAL OFF
+      </div>
+    </li>
+    <li>
+      If you plan to save voices to a RAM cartridge,
+      repeat the above steps but instead selecting the
+      "MEMORY PROTECT CARTRIDGE" button.
+      When complete you'll see
+      <div class="lcd">
+        MEMORY PROTECT<br>
+        CARTRIDGE OFF
+      </div>
+      <em>Note:</em> Most RAM cartridges also have a physical
+      write-protect switch. Make sure that is set to "off"
+      or saving will not work.
+    </li>
+  </ol>  
+</section>
+
+
+<section id="settings">
+  <h1>Settings</h1>
+  <p>Guide text for settings…</p>
+</section>
+
+<section id="performance">
+  <h1>Performance Parameters</h1>
+  <p>Guide text for Performance Parameters…</p>
+</section>
+
+<section id="edit">
+  <h1>Voice Editor</h1>
+  <p>Guide text for voice editing…</p>
+</section>
+
+<section id="librarian">
+  <h1>Librarian</h1>
+  <p>Guide text for Librarian...</p>
+</section>

@@ -1,3 +1,13 @@
+@font-face {
+  font-family: "HD44780";
+  src: url("/hd44780.woff2") format("woff2");
+}
+@font-face {
+  font-family: "7segment";
+  src: url("/7segment.woff") format("woff");
+}
+
+
 body {
   padding: 1rem;
 }
@@ -60,3 +70,92 @@ body {
   align-items: center;
   min-height: 146px;
 }
+
+.aside-content {
+  padding: 0.6rem;
+}
+
+.guide {
+  font-size: 0.8rem;
+  color: #999;
+  overflow-y: auto;
+}
+.guide h1 {
+  margin-top: 0rem;
+  font-size: 1.4rem;
+  border-bottom: 1px solid #999;
+  color: white;
+}
+.guide h2 {
+  font-size: 1.1rem;
+  color: white;
+}
+.guide h3 {
+  font-size: 0.95rem;
+}
+
+/* Styles for DX7 panel elements */
+
+.guide .buttons {}
+.guide .dx7button {
+  background-color: #333;
+  /* border: 1px solid #444; */
+  color: white;
+  text-align: center;
+  margin: 0.5rem;
+  /* min-height: 4rem; */
+  width: 4rem;
+  display: inline-block;
+}
+.guide .dx7button .top,
+.guide .dx7button .bottom {
+  margin: 0rem;
+  font-size: 70%;
+  min-height: 0.6rem;
+} 
+.guide .dx7button .main {
+  background-color: #097;
+  color: white;
+  font-weight: bold;
+  padding: 0.1rem 0.4rem;
+  min-height: 1.6rem;
+  font-size: 110%;
+  text-align: left;
+}
+.guide .dx7button .main.char {
+  font-size: 80%;
+  color: black;
+  text-align: right;
+  padding-right: 0.2rem;
+}
+.guide .dx7button.green .main { background-color: #097; }
+.guide .dx7button.brown .main { background-color: #965; }
+.guide .dx7button.purple .main { background-color: #95c; }
+.guide li {
+  margin-bottom: 0.5rem;
+}
+
+
+.guide div.lcd {
+  background-color: #230;
+  color: #9f0;
+  font-family: "HD44780", monospace;
+  padding: 0.2rem 0.4rem;
+  margin: 0.3rem 0;
+  border: 3px solid black;
+  width: 17em;
+}
+.guide div.led {
+  background-color: #200;
+  color: #f42;
+  font-family: "7segment", monospace;
+  padding: 0.2rem 0.4rem;
+  border: 3px solid black;
+}
+.guide div.led.flashing {
+  animation: led-text-flash 1s steps(1, end) infinite;
+}
+@keyframes led-text-flash { 50% { color: #200; }}
+/* @media (prefers-reduced-motion: reduce) {
+  .guide div.led.flashing { animation: none; }
+} */

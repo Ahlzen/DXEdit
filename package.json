@@ -11,8 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@mantine/core": "^9.3.2",
-    "@mantine/hooks": "^9.3.2",
+    "@mantine/core": "^9.7.5",
+    "@mantine/hooks": "^9.7.5",
     "@phosphor-icons/react": "^2.1.10",
     "dexie": "^4.4.6",
     "dexie-react-hooks": "^4.4.0",

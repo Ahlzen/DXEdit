@@ -78,6 +78,10 @@ npm run test
 
 ## Credits
 
-Lars Ahlzen
+Created by Lars Ahlzen (lars@ahlzen.com).
 
-lars@ahlzen.com
+Fonts
+<ul>
+<li>"hd44780" by LoganDark, CC-BY 3.0
+<li>"7segment" by Jan Bobrowski, SIL-OFL
+</ul>

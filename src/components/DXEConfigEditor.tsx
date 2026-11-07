@@ -22,6 +22,7 @@ export function DXEConfigEditor(props: {
   onControllerInChanged: (portName: string | null) => void,
   onMidiChannelChanged: (midiChannel: number) => void,
   onEgModeChanged: (isTimeEgMode: boolean) => void,
+  onOpenHelpSection: (sectionId: string|null) => void,
 })
 {
   ///// UI
@@ -77,7 +78,6 @@ export function DXEConfigEditor(props: {
     <Stack gap='lg' mt='lg'>
 
       <Title order={2}>Editor Settings</Title>
-
       <Group>
         <Text className='col1'>Envelopes</Text>
         <Switch
@@ -86,9 +86,20 @@ export function DXEConfigEditor(props: {
           onChange={(v) => props.onEgModeChanged(v.currentTarget.checked)} />
       </Group>
 
+      <Title order={2}>Guides</Title>
+      <Button onClick={() => props.onOpenHelpSection('settingUpDX7')}>
+        Setting up DX7
+      </Button>
+      <Button onClick={() => props.onOpenHelpSection('settingUpDX7II')}>
+        Setting up DX7II
+      </Button>
+
       <Space h='xl' />
       <img src={dxedit_logo_w} alt="DX Edit" style={{ width: '300px', opacity: 0.3, }} />
       <Text size='sm'>v{version}</Text>
+
+      <Space h='xl' />
+      
 
     </Stack>
   </Group>
