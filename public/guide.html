@@ -189,7 +189,115 @@
 
 <section id="edit">
   <h1>Voice Editor</h1>
-  <p>Guide text for voice editing…</p>
+  <p>NOTE: Work in progress</p>
+  <p>NOTE: Some descriptions are from the DX7 Operation Manual.</p>
+
+  <h2>Common Voice Parameters</h2>
+  
+  <div id="voiceName">
+  <h3>Voice Name</h3>
+  <p>
+    The name of the current voice. Can be up to 10 characters
+    in length.
+  </p>
+  <p class="furtherInfo">
+    The character when entering a voice name on the DX7 is
+    limited to uppercase letters, digits and a few special
+    characters. However, the editor allows you to
+    additionally enter lowercase letters and a wider set of special
+    characters (ASCII) as these are recognized by the DX7.
+  </p>
+  </div>
+
+  <div id="algorithm">
+  <h3>Algorithm</h3>
+  <p>
+    Selects which of the 32 available fixed algorithms to
+    use for the current voice.
+  </p>
+  <p class="furtherInfo">
+    The DX7 has 6 operators (sine wave oscillators). Each
+    operator can function as either a carrier (purple) or a
+    modulator (blue).
+    A carrier is an operator that produces sound, while a modulator
+    is an operator that modifies the sound of a carrier.
+    Additionally, certain operators may feed its output signal back
+    to itself or to a previous operator, known as feedback.
+  </p>
+  <p class="furtherInfo">
+    The algorithm defines which operators are carriers and which
+    are modulators, how they are connected, and where feedback
+    may be applied.
+  </p>
+  </div>
+
+  <div id="feedback">
+  <h3>Feedback</h3>
+  <p>
+    The amount of feedback applied to the current voice.
+    A value of 0 means no feedback.
+  </p>
+  <p class="furtherInfo">
+    Feedback distorts the output of the operator, where large
+    amounts of feedback typically produces a buzzier, distorted,
+    more sawtooth-like signal.
+  </p>
+  </div>
+
+  <div id="oscSync">
+  <h3>Osc Sync</h3>
+  <p>
+    When enabled, the phase of any operator is reset when a
+    new note is played so its oscillator starts from the beginning
+    of the sine wave each time. This can produce a more consistent
+    sound when playing the same note repeatedly.
+  </p>
+  <p>
+    When disabled, oscillators are free-running and the phase
+    is not reset when a new note is played, resulting in a more
+    organic, less predictable sound.
+  </p>
+  <p>
+    In most cases, the difference is subtle.
+  </p>
+  </div>
+
+  <h3>LFO Waveform</h3>
+  <p>
+  </p>
+
+  <h3>LFO Speed</h3>
+  <p>
+  </p>
+
+  <h3>LFO Delay</h3>
+  <p>
+  </p>
+
+  <h3>LFO Pitch Mod</h3>
+  <p>
+  </p>
+
+  <h3>LFO Amp Mod</h3>
+  <p>
+  </p>
+
+  <h3>LFO Sync</h3>
+  <p>
+  </p>
+
+  <h3>LFO Pitch Mod Sensitivity</h3>
+  <p>
+  </p>
+
+  <h3>Transpose</h3>
+  <p>
+  </p>
+
+  <h3>Pitch Envelope</h3>
+  <p>
+  </p>
+
 </section>
 
 <section id="librarian">
