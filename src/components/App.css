@@ -74,6 +74,13 @@ body {
 .aside-content {
   padding: 0.6rem;
 }
+#asideCloseButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  /* width: 1.5rem;
+  height: 1.5rem; */
+}
 
 .guide {
   font-size: 0.8rem;

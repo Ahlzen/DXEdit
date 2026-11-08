@@ -1,4 +1,5 @@
 import { Button, Stack, Group, Title, Space, Text, Switch } from '@mantine/core';
+import { QuestionIcon } from '@phosphor-icons/react';
 import DXEMidiPortSelector from './DXEMidiPortSelector';
 import DXESlider from './DXESlider';
 import { version } from '../../package.json';
@@ -87,10 +88,12 @@ export function DXEConfigEditor(props: {
       </Group>
 
       <Title order={2}>Guides</Title>
-      <Button onClick={() => props.onOpenHelpSection('settingUpDX7')}>
+      <Button onClick={() => props.onOpenHelpSection('settingUpDX7')}
+        leftSection={<QuestionIcon size={18} />}>
         Setting up DX7
       </Button>
-      <Button onClick={() => props.onOpenHelpSection('settingUpDX7II')}>
+      <Button onClick={() => props.onOpenHelpSection('settingUpDX7II')}
+        leftSection={<QuestionIcon size={18} />}>
         Setting up DX7II
       </Button>
 

@@ -1,6 +1,6 @@
 import '@mantine/core/styles.css';
-import { MantineProvider, AppShell, Tabs, Group, Checkbox, useAppShellResize } from '@mantine/core';
-import { GearIcon, FadersHorizontalIcon, PianoKeysIcon, FilesIcon } from '@phosphor-icons/react';
+import { MantineProvider, AppShell, Tabs, Group, Button, Checkbox, useAppShellResize } from '@mantine/core';
+import { GearIcon, FadersHorizontalIcon, PianoKeysIcon, FilesIcon, XIcon, QuestionIcon } from '@phosphor-icons/react';
 import { theme } from '../theme.tsx';
 
 import { useState, useRef, useEffect } from 'react';
@@ -328,7 +328,12 @@ export default function App()
             </Tabs.Tab>
           </Tabs.List>
 
-          <Checkbox label="Show Guide" checked={guideVisible} ml="auto" onChange={(event) => {setGuideVisible(event.currentTarget.checked)}} />
+          {!guideVisible && <Button
+            onClick={() => setGuideVisible(!guideVisible)}
+            ml="auto" size="xs" leftSection={<QuestionIcon size={18} />}>
+            Show Guide
+          </Button>}
+
         </Group> 
 
         <Tabs.Panel value="settings">
@@ -383,6 +388,14 @@ export default function App()
       </AppShell.Main>
 
       <AppShell.Aside>
+        {/* <div id="asideCloseButton" > */}
+          <Button id="asideCloseButton"
+            onClick={() => setGuideVisible(false)}
+            size="xs"
+            >
+            <XIcon size={16} />
+          </Button>
+        {/* </div> */}
         <div
           className="aside-content guide"
           dangerouslySetInnerHTML={{
