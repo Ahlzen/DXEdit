@@ -29,6 +29,7 @@ export function DXEVoiceEditor(props: {
   data: VoiceData,
   editor: VoiceEditor,
   isTimeEgMode: boolean,
+  onOpenHelpSection: (sectionId: string) => void,
 })
 {
   ///// State
@@ -113,7 +114,7 @@ export function DXEVoiceEditor(props: {
       <Stack className='commonEditor'>
         <Title order={2}>Common</Title>
         
-        <Group>
+        <Group onMouseEnter={() => props.onOpenHelpSection("voiceName")}>
           <Text className='col1'>Patch name</Text>
           <TextInput
             value={props.data.getVoiceName()}
@@ -134,7 +135,7 @@ export function DXEVoiceEditor(props: {
             enabledOps={enabledOps}
             hasLabels={true} />
         </div>
-        <Group>
+        <Group onMouseEnter={() => props.onOpenHelpSection("algorithm")}>
           <DXESlider
             title="Algorithm"
             selectedValue={props.data.getCommonValue('Algorithm')}
@@ -145,16 +146,18 @@ export function DXEVoiceEditor(props: {
         </Group>
         
 
-        <DXESlider
+        <DXESlider          
           title="Feedback"
           selectedValue={props.data.getCommonValue('Feedback')}
           maxValue={7}
-          onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Feedback', v, ce)} />
+          onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Feedback', v, ce)}
+          onHoverChanged={(hover) => {if (hover) {props.onOpenHelpSection("feedback")}}} />
         <DXERadioGroup
           title="Osc Sync"
           options={{ "Off": 0, "On": 1 }}
           selectedValue={props.data.getCommonValue('Oscillator Sync')}
-          onValueChanged={(v) => handleCommonVoiceParamChanged('Oscillator Sync', v, true)} />
+          onValueChanged={(v) => handleCommonVoiceParamChanged('Oscillator Sync', v, true)}
+          />
 
         <Title order={3}>LFO</Title>
 

@@ -40,7 +40,8 @@ export default function App()
   const [activeTab, setActiveTab] = useState<string|null>('settings');
   const [guideVisible, setGuideVisible] = useState<boolean>(false);
   const [guideHtml, setGuideHtml] = useState<Record<string, string>>({});
-  const [currentHelpSection, setCurrentHelpSection] = useState<string|null>(null);
+  const [currentHelpKey, setCurrentHelpKey] = useState<string|null>(null);
+  const [contextSensitiveHelp, setContextSensitiveHelp] = useState<boolean>(false);
 
   // Voice editor state
   const [isTimeEgMode, setIsTimeEgMode] = useState<boolean>(
@@ -91,11 +92,16 @@ export default function App()
       })
       .then((text) => {
         const doc = new DOMParser().parseFromString(text, 'text/html');
-        const sections = Object.fromEntries(
-          Array.from(doc.querySelectorAll('[id]'))
-            .map((el) => [el.id, el.innerHTML])
-        );
-        setGuideHtml(sections);
+        const articles = Array.from(doc.querySelectorAll('article[id]'));
+        const guideSections: Record<string, string> = {};
+        articles.forEach((article) => {
+          guideSections[article.id] = article.innerHTML; // full article
+          article.querySelectorAll('section[id]').forEach((section) => {
+            // section, indexed by key "articleId.sectionId"
+            guideSections[`${article.id}.${section.id}`] = section.innerHTML;
+          });
+        });
+        setGuideHtml(guideSections);
       })
       .catch((error) => console.error(error));
   }, []);
@@ -137,15 +143,31 @@ export default function App()
 
   function handleActiveTabChanged(tab: string|null) {
     setActiveTab(tab);
-    setCurrentHelpSection(tab);
+    setCurrentHelpKey(tab);
   }
 
-  function handleOpenHelpSection(sectionId: string|null) {
-    setCurrentHelpSection(sectionId);
-    if (sectionId !== null) {
+  function handleOpenHelpSection(articleId: string|null, sectionId: string|null = null) {
+    // try a specific section
+    let key = `${articleId}.${sectionId}`;
+    if (!Object.hasOwn(guideHtml, key)) {
+      // not found. try full article
+      key = articleId ?? "";
+      if (!Object.hasOwn(guideHtml, key)) {
+        key = "";
+      }
+    }    
+    setCurrentHelpKey(key);
+    if (articleId !== null) {
       setGuideVisible(true);
     }
-    console.log("App: handleOpenHelpSection(): " + sectionId);
+    console.log("App: handleOpenHelpSection(): " + articleId);
+  }
+
+  function handleContextSensitiveHelpChanged(contextSensitiveHelp: boolean) {
+    setContextSensitiveHelp(contextSensitiveHelp);
+    if (!contextSensitiveHelp) {
+      handleOpenHelpSection(activeTab, null);
+    }
   }
 
   async function handleDroppedFiles(files: FileList) {
@@ -368,7 +390,12 @@ export default function App()
           <DXEVoiceEditor
             isTimeEgMode={isTimeEgMode}
             data={currentVoiceData}
-            editor={voiceEditor.current} />
+            editor={voiceEditor.current}
+            onOpenHelpSection={
+              (helpSectionId: string|null) => {
+                if (contextSensitiveHelp) {
+                  handleOpenHelpSection(activeTab, helpSectionId)}}}
+            />
         </Tabs.Panel>
 
         <Tabs.Panel value="librarian">
@@ -388,18 +415,24 @@ export default function App()
       </AppShell.Main>
 
       <AppShell.Aside>
-        {/* <div id="asideCloseButton" > */}
+        <Group id="guideControls">
+          <Checkbox label="Context-sensitive"
+            checked={contextSensitiveHelp}
+            onChange={(event) => handleContextSensitiveHelpChanged(event.currentTarget.checked)}
+            size="xs" />
           <Button id="asideCloseButton"
             onClick={() => setGuideVisible(false)}
             size="xs"
-            >
+            ml="auto">
             <XIcon size={16} />
           </Button>
-        {/* </div> */}
+
+        </Group>
+
         <div
           className="aside-content guide"
           dangerouslySetInnerHTML={{
-            __html: guideHtml[currentHelpSection ?? ''] ?? '<p>No guide for this section.</p>'}} />
+            __html: guideHtml[currentHelpKey ?? ''] ?? '<p>No guide for this section.</p>'}} />
       </AppShell.Aside>     
 
     </Tabs>

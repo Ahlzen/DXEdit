@@ -12,7 +12,7 @@ export default function DXESlider(props: {
   maxValue: number,
   onValueChanged: (value: number, isChangeEnd: boolean) => void,
   valueFormatter?: formatter,
-  onHoverChanged?: (hover: boolean) => void
+  onHoverChanged?: (hover: boolean) => void,
 }){
   const formatter = props.valueFormatter || defaultFormatter;
 
