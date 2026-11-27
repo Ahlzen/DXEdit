@@ -7,6 +7,7 @@ import { WebMidi } from '../midi/WebMidi.ts'
 import type { Preferences } from '../preferences';
 import { buildAllNotesOffMessage } from '../midi/DX7.ts';
 import dxedit_logo_w from '../assets/dxedit_logo_w.svg';
+import { useHelp } from './HelpContext';
 
 export function DXEConfigEditor(props: {
   midi: WebMidi,
@@ -23,9 +24,10 @@ export function DXEConfigEditor(props: {
   onControllerInChanged: (portName: string | null) => void,
   onMidiChannelChanged: (midiChannel: number) => void,
   onEgModeChanged: (isTimeEgMode: boolean) => void,
-  onOpenHelpSection: (sectionId: string|null) => void,
 })
 {
+  const { openHelpItem } = useHelp();
+
   ///// UI
 
   return (
@@ -88,11 +90,11 @@ export function DXEConfigEditor(props: {
       </Group>
 
       <Title order={2}>Guides</Title>
-      <Button onClick={() => props.onOpenHelpSection('settingUpDX7')}
+      <Button onClick={() => openHelpItem('settingUpDX7')}
         leftSection={<QuestionIcon size={18} />}>
         Setting up DX7
       </Button>
-      <Button onClick={() => props.onOpenHelpSection('settingUpDX7II')}
+      <Button onClick={() => openHelpItem('settingUpDX7II')}
         leftSection={<QuestionIcon size={18} />}>
         Setting up DX7II
       </Button>

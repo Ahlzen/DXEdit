@@ -5,6 +5,7 @@ import { VoiceEditor } from '../midi/VoiceEditor.ts';
 import DXEEnvelopeEditor from "./DXEEnvelopeEditor";
 import DXESlider from "./DXESlider";
 import DXERadioGroup from "./DXERadioGroup";
+import { Space } from '@mantine/core';
 
 export default function DXEOpEditor(props: {
   data: VoiceData,
@@ -81,81 +82,96 @@ export default function DXEOpEditor(props: {
       title='Level'
       selectedValue={getVal('Operator Output Level')}
       maxValue={99}
-      onValueChanged={setVal('Operator Output Level')} />
+      onValueChanged={setVal('Operator Output Level')}
+      helpItem='op.amp' />
     <DXERadioGroup
       title="Osc mode"
       options={{'Ratio': 0, 'Fixed': 1}}
       selectedValue={getVal('Osc Mode')}
-      onValueChanged={setValAsChangeEnd('Osc Mode')} />
+      onValueChanged={setValAsChangeEnd('Osc Mode')}
+      helpItem='op.freq' />
     <DXESlider
       title='Coarse'
       selectedValue={getVal('Osc Freq Coarse')}
       maxValue={33}
       onValueChanged={setVal('Osc Freq Coarse')}
-      valueFormatter={formatCoarseFreq} />
+      valueFormatter={formatCoarseFreq}
+      helpItem='op.freq' />
     <DXESlider
       title='Fine'
       selectedValue={getVal('Osc Freq Fine')}
       maxValue={99}
       onValueChanged={setVal('Osc Freq Fine')}
-      valueFormatter={formatFineFreq} />
+      valueFormatter={formatFineFreq}
+      helpItem='op.freq' />
     <DXESlider
       title='Detune'
       selectedValue={getVal('Osc Detune')}
       maxValue={14}
       onValueChanged={setVal('Osc Detune')}
-      valueFormatter={formatDetune} />
+      valueFormatter={formatDetune}
+      helpItem='op.freq' />
     
     <DXEEnvelopeEditor title="OP Envelope"
       data={props.data}
       editor={props.editor}
       eg={props.op}
-      isTimeMode={props.isTimeEgMode} />
+      isTimeMode={props.isTimeEgMode}
+      helpItem='op.amp' />
     
     <h3>Keyboard Level Scaling</h3>
     <DXESlider
       title='L Depth'
       selectedValue={getVal('Kbd Lev Scl L Depth')}
       maxValue={99}
-      onValueChanged={setVal('Kbd Lev Scl L Depth')} />
+      onValueChanged={setVal('Kbd Lev Scl L Depth')}
+      helpItem='op.kbdLevelScaling' />
     <DXERadioGroup
       title="L Curve"
       options={{'-Lin': 0, '-Exp': 1, '+Exp': 2, '+Lin': 3}}
       selectedValue={getVal('Kbd Lev Scl L Curve')}
-      onValueChanged={setValAsChangeEnd('Kbd Lev Scl L Curve')} />
+      onValueChanged={setValAsChangeEnd('Kbd Lev Scl L Curve')}
+      helpItem='op.kbdLevelScaling' />
     <DXESlider
       title='Break pt'
       selectedValue={getVal('Kbd Lev Scl Brk Pt')}
       maxValue={99}
       onValueChanged={setVal('Kbd Lev Scl Brk Pt')}
-      valueFormatter={formatBreakpoint} />
+      valueFormatter={formatBreakpoint}
+      helpItem='op.kbdLevelScaling' />
     <DXESlider
       title='R Depth'
       selectedValue={getVal('Kbd Lev Scl R Depth')}
       maxValue={99}
-      onValueChanged={setVal('Kbd Lev Scl R Depth')} />
+      onValueChanged={setVal('Kbd Lev Scl R Depth')}
+      helpItem='op.kbdLevelScaling' />
     <DXERadioGroup
       title="R Curve"
       options={{'-Lin': 0, '-Exp': 1, '+Exp': 2, '+Lin': 3}}
       selectedValue={getVal('Kbd Lev Scl R Curve')}
-      onValueChanged={setValAsChangeEnd('Kbd Lev Scl R Curve')} />
-    <br/>
+      onValueChanged={setValAsChangeEnd('Kbd Lev Scl R Curve')}
+      helpItem='op.kbdLevelScaling' />
+    
+    <Space h="sm"/>
 
     <DXESlider
       title='Kbd rate sc'
       selectedValue={getVal('Kbd Rate Scaling')}
       maxValue={7}
-      onValueChanged={setVal('Kbd Rate Scaling')} />
+      onValueChanged={setVal('Kbd Rate Scaling')}
+      helpItem='op.kbdRateScaling' />
     <DXESlider
       title='Amp mod sens'
       selectedValue={getVal('Amp Mod Sensitivity')}
       maxValue={3}
-      onValueChanged={setVal('Amp Mod Sensitivity')} />
+      onValueChanged={setVal('Amp Mod Sensitivity')}
+      helpItem='op.ampModSens' />
     <DXESlider
       title='Kbd vel sens'
       selectedValue={getVal('Key Vel Sensitivity')}
       maxValue={7}
-      onValueChanged={setVal('Key Vel Sensitivity')} />      
+      onValueChanged={setVal('Key Vel Sensitivity')}
+      helpItem='op.kbdVelSens' />
   </div>
   );
 }

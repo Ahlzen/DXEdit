@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ArrowArcLeftIcon, ArrowArcRightIcon } from '@phosphor-icons/react';
 
 import { Button, Stack, Group, TextInput, Title, Space, Text, Modal, Checkbox } from '@mantine/core';
+import { useHelp } from './HelpContext';
 import DXESlider from './DXESlider.tsx';
 import DXEEnvelopeEditor from './DXEEnvelopeEditor.tsx';
 import DXEOpEditor from './DXEOpEditor.tsx';
@@ -29,9 +30,10 @@ export function DXEVoiceEditor(props: {
   data: VoiceData,
   editor: VoiceEditor,
   isTimeEgMode: boolean,
-  onOpenHelpSection: (sectionId: string) => void,
 })
 {
+  const { openHelpItem } = useHelp();
+
   ///// State
 
   const [currentOp, setCurrentOp] = useState<opNumber>('OP1');
@@ -114,7 +116,7 @@ export function DXEVoiceEditor(props: {
       <Stack className='commonEditor'>
         <Title order={2}>Common</Title>
         
-        <Group onMouseEnter={() => props.onOpenHelpSection("voiceName")}>
+        <Group onMouseEnter={() => openHelpItem("voiceName")}>
           <Text className='col1'>Patch name</Text>
           <TextInput
             value={props.data.getVoiceName()}
@@ -127,7 +129,8 @@ export function DXEVoiceEditor(props: {
         
         <Space h='md'/>
 
-        <div className='algorithmDiagramWrapper'>
+        <div className='algorithmDiagramWrapper'
+          onMouseEnter={() => openHelpItem("algorithm")}>
           <DXEAlgorithmDiagram
             algNumber={props.data.getCommonValue('Algorithm')+1}
             isFixedWidth={false}
@@ -135,7 +138,7 @@ export function DXEVoiceEditor(props: {
             enabledOps={enabledOps}
             hasLabels={true} />
         </div>
-        <Group onMouseEnter={() => props.onOpenHelpSection("algorithm")}>
+        <Group onMouseEnter={() => openHelpItem("algorithm")}>
           <DXESlider
             title="Algorithm"
             selectedValue={props.data.getCommonValue('Algorithm')}
@@ -151,14 +154,17 @@ export function DXEVoiceEditor(props: {
           selectedValue={props.data.getCommonValue('Feedback')}
           maxValue={7}
           onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Feedback', v, ce)}
-          onHoverChanged={(hover) => {if (hover) {props.onOpenHelpSection("feedback")}}} />
+          onHoverChanged={(hover) => {if (hover) {openHelpItem("feedback")}}}
+          helpItem='feedback' />
         <DXERadioGroup
           title="Osc Sync"
           options={{ "Off": 0, "On": 1 }}
           selectedValue={props.data.getCommonValue('Oscillator Sync')}
           onValueChanged={(v) => handleCommonVoiceParamChanged('Oscillator Sync', v, true)}
+          helpItem='oscSync'
           />
 
+        <div onMouseEnter={() => openHelpItem('lfo')}>
         <Title order={3}>LFO</Title>
 
         <DXECustomRadioButtons
@@ -171,7 +177,8 @@ export function DXEVoiceEditor(props: {
             "4": <img src={wf_sine} alt='Sin' />,
             "5": <img src={wf_sandh} alt='S&H' />}}
           selectedValue={String(props.data.getCommonValue('LFO Waveform')).toString()}
-          onValueChanged={(v) => handleCommonVoiceParamChanged('LFO Waveform', Number(v), true)} />
+          onValueChanged={(v) => handleCommonVoiceParamChanged('LFO Waveform', Number(v), true)}
+          helpItem='lfo'/>
         <DXESlider
           title="Speed"
           selectedValue={props.data.getCommonValue('LFO Speed')}
@@ -197,28 +204,34 @@ export function DXEVoiceEditor(props: {
           options={{ "Off": 0, "On": 1 }}
           selectedValue={props.data.getCommonValue('LFO Sync')}
           onValueChanged={(v) => handleCommonVoiceParamChanged('LFO Sync', v, true)} />
+        </div>
         
-        <br/>
+        <Space h="sm"/>
         <DXESlider
           title="Pitch mod sens"
           selectedValue={props.data.getCommonValue('Pitch Mod Sensitivity')}
           maxValue={7}
-          onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Pitch Mod Sensitivity', v, ce)} />
+          onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Pitch Mod Sensitivity', v, ce)}
+          helpItem='modSens'/>
         <DXESlider
           title="Transpose"
           selectedValue={props.data.getCommonValue('Transpose')}
           maxValue={48}
           onValueChanged={(v,ce) => handleCommonVoiceParamChanged('Transpose', v, ce)}
-          valueFormatter={formatTranspose} />
+          valueFormatter={formatTranspose}
+          helpItem='keyTranspose' />
 
         <DXEEnvelopeEditor title="Pitch Envelope"
           data={props.data}
           editor={props.editor}
           eg='Pitch'
-          isTimeMode={props.isTimeEgMode} />
+          isTimeMode={props.isTimeEgMode}
+          helpItem='pitchEnv' />
       </Stack>
 
-      <Stack className='opsEditor'>
+      <Stack className='opsEditor'
+        onMouseEnter={() => openHelpItem('operators')}>
+
         <Title order={2}>Operators</Title>
         
         {/* TODO: Refactor this into something more elegant... */}

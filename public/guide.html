@@ -262,41 +262,135 @@
     </p>
   </section>
 
-  <h3>LFO Waveform</h3>
-  <p>
-  </p>
+  <section id="lfo">
+    <h2>LFO</h2>
+    <p>The DX7 has a single LFO per voice.</p>
 
-  <h3>LFO Speed</h3>
-  <p>
-  </p>
+    <h3>Waveform</h3>
+    <p>
+      Selects the LFO waveform: Triangle, Sawtooth down, Sawtooth up,
+      Square, Sine or Sample & Hold (random steps).
+    </p>
 
-  <h3>LFO Delay</h3>
-  <p>
-  </p>
+    <h3>Speed</h3>
+    <p>
+      Speed (frequency) of the LFO. From approximately 0.1 Hz at value 0 to
+      approximately 60 Hz at value 99. 
+    </p>
 
-  <h3>LFO Pitch Mod</h3>
-  <p>
-  </p>
+    <h3>Delay</h3>
+    <p>
+      If more than 0, there is a delay between a key is pressed and the
+      LFO modulation begins. The higher the value, the longer the delay.
+    </p>
 
-  <h3>LFO Amp Mod</h3>
-  <p>
-  </p>
+    <h3>Pitch/Amplitude Modulation Depth</h3>
+    <p>
+      If more than 0, the LFO modulates the Pitch (e.g. for vibrato)
+      or Amplitude (e.g. for tremolo) of the voice.
+      The higher the value the greater the modulation.
+    </p>
+    <p class="furtherinfo">
+      NOTE: LFO Pitch/Amplitude Modulation Depth is independent from
+      controller settings (performance parameters).
+    </p>
 
-  <h3>LFO Sync</h3>
-  <p>
-  </p>
+    <h3>LFO Amplitude Modulation Depth</h3>
+    <p>
+      If more than 0, the LFO modulates the amplitude (volume) of the voice,
+      e.g. for a tremolo effect.
+      The higher the value the greater the modulation.
+    </p>
+      <p class="furtherinfo">
+      NOTE: LFO Amplitude Modulation is independent from controller settings
+      (performance parameters).
+    </p>
 
-  <h3>LFO Pitch Mod Sensitivity</h3>
-  <p>
-  </p>
+    <h3>LFO Sync</h3>
+    <p>
+      If enabled, the LFO waveform always starts at the same point
+      when a key is pressed. 
+      If disabled, the LFO is free-running and the LFO may start at
+      any point along the selected waveform when a key is pressed.
+    </p>
+  </section>
 
-  <h3>Transpose</h3>
-  <p>
-  </p>
+  <section id="modSens">
+    <h3>Modulation Sensitivity</h3>
+    <p>
+      Determines the overall sensitivity of all Pitch Modulation (vibrato)
+      and Amplitude Modulation (tremolo) with real-time controllers
+      such as Mod Wheel and Aftertouch.
+    </p>
+    <p class="furtherinfo">
+      NOTE: For controllers (such as Mod Wheel or Aftertough) to produce
+      modulation, this setting must be
+      greater than 0, <em>and</em> the Range and Destination for the
+      controller must be turned up and enabled on the
+      "Performance" tab.
+    </p>
+  </section>
 
-  <h3>Pitch Envelope</h3>
-  <p>
-  </p>
+  <section id="keyTranspose">
+    <h3>Key Transpose</h3>
+    <p>
+      Transposes the entire voice in semitones, up to 2 octaves up or down.
+    </p>
+  </section>
+
+  <section id="pitchEnv">
+    <h3>Pitch Envelope</h3>
+    <p>
+      Envelope for controlling the relative pitch of all operators over time.
+      A level of 50 results in no pitch change, where 0 and 99 results in
+      -4 and +4 octaves respectively.
+    </p>
+  </section>
+
+  <section id="operators">
+    <h3>Operators</h3>
+    <p>
+      Use these controls to turn individual operators
+      on and off, as well as select which operator is currently
+      being edited by the operator-specific controls below.
+    </p>
+  </section>
+
+  <section id="op.amp">
+    <h3>Oscillator Amplitude</h3>
+    <h4>Output Level</h4>
+    <h4>Envelope</h4>
+  </section>
+
+  <section id="op.freq">
+    <h3>Oscillator Frequency</h3>
+    <h4>Mode</h4>
+    <h4>Coarse</h4>
+    <h4>Fine</h4>
+    <h4>Detune</h4>
+  </section>
+
+  <section id="op.kbdLevelScaling">
+    <h3>Keyboard Level Scaling</h3>
+    <p>
+      TODO
+    </p>
+    <h4>Break Point</h4>
+    <h4>Depth</h4>
+    <h4>Curve</h4>
+  </section>
+
+  <section id="op.kbdRateScaling">
+    TODO: Keyboard Rate Scaling
+  </section>
+
+  <section id="op.ampModSens">
+    TODO: Op.ampModSens
+  </section>
+
+  <section id="op.kbdVelSens">
+    TODO: Op.KbdVelSens
+  </section>
 
 </article>
 

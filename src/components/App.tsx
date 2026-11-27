@@ -22,6 +22,7 @@ import { DXEVoiceEditor } from './DXEVoiceEditor.tsx';
 import { DXELibrarian } from './DXELibrarian.tsx';
 import { VoiceBank } from '../midi/VoiceBank.ts';
 import { addBankItem, addVoiceItem} from '../midi/database.ts';
+import { HelpContext } from './HelpContext.tsx';
 
 export default function App()
 {
@@ -40,6 +41,7 @@ export default function App()
   const [activeTab, setActiveTab] = useState<string|null>('settings');
   const [guideVisible, setGuideVisible] = useState<boolean>(false);
   const [guideHtml, setGuideHtml] = useState<Record<string, string>>({});
+
   const [currentHelpKey, setCurrentHelpKey] = useState<string|null>(null);
   const [contextSensitiveHelp, setContextSensitiveHelp] = useState<boolean>(false);
 
@@ -146,27 +148,60 @@ export default function App()
     setCurrentHelpKey(tab);
   }
 
-  function handleOpenHelpSection(articleId: string|null, sectionId: string|null = null) {
-    // try a specific section
-    let key = `${articleId}.${sectionId}`;
-    if (!Object.hasOwn(guideHtml, key)) {
-      // not found. try full article
-      key = articleId ?? "";
-      if (!Object.hasOwn(guideHtml, key)) {
-        key = "";
-      }
-    }    
-    setCurrentHelpKey(key);
-    if (articleId !== null) {
-      setGuideVisible(true);
+  /**
+   * Show the specified help item.
+   * @param helpItemId Help section identifier.
+   * If "articleId.sectionId", that section is shown.
+   * If "articleId", that article is shown.
+   * If "sectionId", the current tab is prepended and "currentTab.sectionId" is shown.
+   * If null, help is closed.
+   * If undefined, no action.
+   */
+  function handleOpenHelpItem(helpItemId: string|null|undefined) {
+    if (helpItemId === undefined)
+      return;
+    if (helpItemId === null) {
+      setGuideVisible(false);
     }
-    console.log("App: handleOpenHelpSection(): " + articleId);
-  }
+    else {
+      let key: string = helpItemId;
+      if (Object.hasOwn(guideHtml, key)) {
+        setCurrentHelpKey(key);
+        setGuideVisible(true);
+      }
+      else {
+        key = `${activeTab}.${helpItemId}`;
+        if (Object.hasOwn(guideHtml, key)) {
+          setCurrentHelpKey(key);
+          setGuideVisible(true);
+        }
+      }
+    }
+  }    
+    
+
+
+
+  //   // try a specific section
+  //   let key = `${articleId}.${sectionId}`;
+  //   if (!Object.hasOwn(guideHtml, key)) {
+  //     // not found. try full article
+  //     key = articleId ?? "";
+  //     if (!Object.hasOwn(guideHtml, key)) {
+  //       key = "";
+  //     }
+  //   }    
+  //   setCurrentHelpKey(key);
+  //   if (articleId !== null) {
+  //     setGuideVisible(true);
+  //   }
+  //   console.log("App: handleOpenHelpSection(): " + articleId);
+  // }
 
   function handleContextSensitiveHelpChanged(contextSensitiveHelp: boolean) {
     setContextSensitiveHelp(contextSensitiveHelp);
     if (!contextSensitiveHelp) {
-      handleOpenHelpSection(activeTab, null);
+      handleOpenHelpItem(activeTab);
     }
   }
 
@@ -308,6 +343,9 @@ export default function App()
       theme={theme}
       defaultColorScheme='dark'
       classNamesPrefix='mantine'>
+    <HelpContext.Provider value={{
+      openHelpItem: handleOpenHelpItem
+    }}>
 
     <title>DX Edit</title>
 
@@ -340,7 +378,7 @@ export default function App()
               Settings
             </Tabs.Tab>
             <Tabs.Tab value="performance" leftSection={<PianoKeysIcon size={16} />}>
-              Performance Parameters
+              Performance
             </Tabs.Tab>
             <Tabs.Tab value="edit" leftSection={<FadersHorizontalIcon size={16} />}>
               Voice Editor
@@ -374,7 +412,6 @@ export default function App()
             onControllerInChanged={handleControllerInChanged}
             onMidiChannelChanged={handleMidiChannelChanged}
             onEgModeChanged={handleEgModeChanged}
-            onOpenHelpSection={handleOpenHelpSection} 
             />
         </Tabs.Panel>
 
@@ -390,12 +427,7 @@ export default function App()
           <DXEVoiceEditor
             isTimeEgMode={isTimeEgMode}
             data={currentVoiceData}
-            editor={voiceEditor.current}
-            onOpenHelpSection={
-              (helpSectionId: string|null) => {
-                if (contextSensitiveHelp) {
-                  handleOpenHelpSection(activeTab, helpSectionId)}}}
-            />
+            editor={voiceEditor.current} />
         </Tabs.Panel>
 
         <Tabs.Panel value="librarian">
@@ -438,6 +470,7 @@ export default function App()
     </Tabs>
     </AppShell>
     </div>
+    </HelpContext.Provider>
     </MantineProvider>
   );
 }

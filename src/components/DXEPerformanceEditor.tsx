@@ -1,4 +1,4 @@
-import { Stack, Group, Title } from '@mantine/core';
+import { Stack, Group, Title, Space } from '@mantine/core';
 import DXESlider from './DXESlider.tsx';
 import DXERadioGroup from './DXERadioGroup.tsx';
 import DXEPerformanceControlEditor from './DXEPerformanceControlEditor.tsx';
@@ -21,6 +21,7 @@ export function DEXPerformanceEditor(props: {
     <Group justify='flex-start' align='top' gap='xl' grow={false}>
       <Stack>
         <Title order={2}>Performance Parameters</Title>
+        <Space h="lg"/>
 
         <DXERadioGroup
           title="Voice mode"
@@ -60,6 +61,7 @@ export function DEXPerformanceEditor(props: {
       </Stack>
 
       <Stack>
+        <Title order={2}>Controllers</Title>
         <DXEPerformanceControlEditor
           title="Mod Wheel"
           rangeValue={props.perfParams.modWheelRange}

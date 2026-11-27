@@ -4,6 +4,7 @@ import { VoiceData, isRateParam } from '../midi/VoiceData.ts';
 import { VoiceEditor } from '../midi/VoiceEditor.ts';
 import type { egParam, egType } from '../midi/VoiceData.ts'; 
 
+import { useHelp } from './HelpContext';
 import DXEEnvelopeGraph from "./DXEEnvelopeGraph";
 import DXEKnob from './DXEKnob';
 
@@ -12,9 +13,11 @@ export default function DXEEnvelopeEditor(props: {
   data: VoiceData,
   editor: VoiceEditor,
   eg: egType,
-  isTimeMode: boolean
-  })
-{
+  isTimeMode: boolean,
+  helpItem?: string,
+}){
+  const { openHelpItem } = useHelp();
+
   // Highlighted envelope parameter (0-7)
   const [highlight, setHighlight] = useState<number|undefined>(undefined);
 
@@ -45,7 +48,8 @@ export default function DXEEnvelopeEditor(props: {
 
 
   return (
-    <Stack className="envelopeEditor">
+    <Stack className="envelopeEditor"
+      onMouseEnter={() => openHelpItem(props.helpItem)}>
 
       <Title order={3}>{props.title}</Title>
 

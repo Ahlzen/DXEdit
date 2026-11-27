@@ -1,4 +1,5 @@
 import { Slider, Text, Group } from '@mantine/core';
+import { useHelp } from './HelpContext';
 
 type formatter = (value: number) => string;
 
@@ -13,13 +14,17 @@ export default function DXESlider(props: {
   onValueChanged: (value: number, isChangeEnd: boolean) => void,
   valueFormatter?: formatter,
   onHoverChanged?: (hover: boolean) => void,
+  helpItem?: string,
 }){
+  const { openHelpItem } = useHelp();
   const formatter = props.valueFormatter || defaultFormatter;
 
   const handleMouseEnter = () => {
     if (props.onHoverChanged)
       props.onHoverChanged(true);
+    openHelpItem(props.helpItem);
   }
+  
   const handleMouseLeave = () => {
     if (props.onHoverChanged)
       props.onHoverChanged(false);
@@ -28,7 +33,8 @@ export default function DXESlider(props: {
   return (
     <div className="slider"
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}>
+      onMouseLeave={handleMouseLeave}
+      >
       <Group>
         <Text className='col1'>{props.title}</Text>
         <Slider
