@@ -221,7 +221,7 @@ export function DXEVoiceEditor(props: {
           valueFormatter={formatTranspose}
           helpItem='keyTranspose' />
 
-        <DXEEnvelopeEditor title="Pitch Envelope"
+        <DXEEnvelopeEditor
           data={props.data}
           editor={props.editor}
           eg='Pitch'

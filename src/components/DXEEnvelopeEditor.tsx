@@ -1,4 +1,4 @@
-import { Title, Stack, Group, Text } from '@mantine/core';
+import { Stack, Group, Text } from '@mantine/core';
 import { useState } from "react";
 import { VoiceData, isRateParam } from '../midi/VoiceData.ts';
 import { VoiceEditor } from '../midi/VoiceEditor.ts';
@@ -9,7 +9,6 @@ import DXEEnvelopeGraph from "./DXEEnvelopeGraph";
 import DXEKnob from './DXEKnob';
 
 export default function DXEEnvelopeEditor(props: {
-  title: string,
   data: VoiceData,
   editor: VoiceEditor,
   eg: egType,
@@ -50,8 +49,6 @@ export default function DXEEnvelopeEditor(props: {
   return (
     <Stack className="envelopeEditor"
       onMouseEnter={() => openHelpItem(props.helpItem)}>
-
-      <Title order={3}>{props.title}</Title>
 
       <Group gap="sm">
         <Text className="envParamLabel col1-sm">{props.isTimeMode ? "Time" : "Rate"}</Text>

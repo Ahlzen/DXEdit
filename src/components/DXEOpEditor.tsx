@@ -5,7 +5,7 @@ import { VoiceEditor } from '../midi/VoiceEditor.ts';
 import DXEEnvelopeEditor from "./DXEEnvelopeEditor";
 import DXESlider from "./DXESlider";
 import DXERadioGroup from "./DXERadioGroup";
-import { Space } from '@mantine/core';
+import { Title } from '@mantine/core';
 
 export default function DXEOpEditor(props: {
   data: VoiceData,
@@ -78,12 +78,10 @@ export default function DXEOpEditor(props: {
 
   return (
   <div className="opEditor">
-    <DXESlider
-      title='Level'
-      selectedValue={getVal('Operator Output Level')}
-      maxValue={99}
-      onValueChanged={setVal('Operator Output Level')}
-      helpItem='op.amp' />
+    
+    <Title order={3} my="md" mb="md">Operator Frequency</Title>
+  
+    
     <DXERadioGroup
       title="Osc mode"
       options={{'Ratio': 0, 'Fixed': 1}}
@@ -111,15 +109,42 @@ export default function DXEOpEditor(props: {
       onValueChanged={setVal('Osc Detune')}
       valueFormatter={formatDetune}
       helpItem='op.freq' />
+
+    <Title order={3} my="md" mb="md">Operator Level</Title>
     
-    <DXEEnvelopeEditor title="OP Envelope"
+    <DXESlider
+      title='Level'
+      selectedValue={getVal('Operator Output Level')}
+      maxValue={99}
+      onValueChanged={setVal('Operator Output Level')}
+      helpItem='op.amp' />
+    <DXEEnvelopeEditor
       data={props.data}
       editor={props.editor}
       eg={props.op}
       isTimeMode={props.isTimeEgMode}
       helpItem='op.amp' />
+    <DXESlider
+      title='Velocity sens.'
+      selectedValue={getVal('Key Vel Sensitivity')}
+      maxValue={7}
+      onValueChanged={setVal('Key Vel Sensitivity')}
+      helpItem='op.kbdVelSens' />
+    <DXESlider
+      title='Kbd rate scaling'
+      selectedValue={getVal('Kbd Rate Scaling')}
+      maxValue={7}
+      onValueChanged={setVal('Kbd Rate Scaling')}
+      helpItem='op.kbdRateScaling' />
+    <DXESlider
+      title='Amp mod sens'
+      selectedValue={getVal('Amp Mod Sensitivity')}
+      maxValue={3}
+      onValueChanged={setVal('Amp Mod Sensitivity')}
+      helpItem='op.ampModSens' />
+
     
-    <h3>Keyboard Level Scaling</h3>
+    <Title order={3} my="md" mb="md">Keyboard Level Scaling</Title>
     <DXESlider
       title='L Depth'
       selectedValue={getVal('Kbd Lev Scl L Depth')}
@@ -152,26 +177,8 @@ export default function DXEOpEditor(props: {
       onValueChanged={setValAsChangeEnd('Kbd Lev Scl R Curve')}
       helpItem='op.kbdLevelScaling' />
     
-    <Space h="sm"/>
-
-    <DXESlider
-      title='Kbd rate sc'
-      selectedValue={getVal('Kbd Rate Scaling')}
-      maxValue={7}
-      onValueChanged={setVal('Kbd Rate Scaling')}
-      helpItem='op.kbdRateScaling' />
-    <DXESlider
-      title='Amp mod sens'
-      selectedValue={getVal('Amp Mod Sensitivity')}
-      maxValue={3}
-      onValueChanged={setVal('Amp Mod Sensitivity')}
-      helpItem='op.ampModSens' />
-    <DXESlider
-      title='Kbd vel sens'
-      selectedValue={getVal('Key Vel Sensitivity')}
-      maxValue={7}
-      onValueChanged={setVal('Key Vel Sensitivity')}
-      helpItem='op.kbdVelSens' />
+    {/* <Space h="sm"/> */}
+    
   </div>
   );
 }
