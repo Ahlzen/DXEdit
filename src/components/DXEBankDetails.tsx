@@ -3,6 +3,7 @@ import { FileArrowDownIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
 import { Stack, Group, Title, Button } from "@mantine/core";
 import { db, starVoiceBank } from "../midi/database";
 import './DXEVoiceList.css';
+import { useHelp } from "./HelpContext";
 
 export function DXEBankDetails(props: {
   bankId: number | null,
@@ -10,6 +11,8 @@ export function DXEBankDetails(props: {
   onBankDownload: (bankId: number) => void,
 })  
 {
+  const { openHelpItem } = useHelp();
+  
   const bank = useLiveQuery(() =>
     props.bankId !== null ? db.banks.get(props.bankId) : undefined,
     [props.bankId]);
@@ -28,7 +31,8 @@ export function DXEBankDetails(props: {
   }
 
   return (
-    <div className="bankDetails">
+    <div className="bankDetails"
+      onMouseEnter={(_) => openHelpItem('bankDetails')} >
       {bank && (
         <Stack mt="md">
           <Title order={2}>Bank Details</Title>

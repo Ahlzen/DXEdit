@@ -80,7 +80,6 @@ export default function DXEOpEditor(props: {
   <div className="opEditor">
     
     <Title order={3} my="md" mb="md">Operator Frequency</Title>
-  
     
     <DXERadioGroup
       title="Osc mode"
@@ -111,7 +110,6 @@ export default function DXEOpEditor(props: {
       helpItem='op.freq' />
 
     <Title order={3} my="md" mb="md">Operator Level</Title>
-    
     <DXESlider
       title='Level'
       selectedValue={getVal('Operator Output Level')}
@@ -142,7 +140,6 @@ export default function DXEOpEditor(props: {
       maxValue={3}
       onValueChanged={setVal('Amp Mod Sensitivity')}
       helpItem='op.ampModSens' />
-
     
     <Title order={3} my="md" mb="md">Keyboard Level Scaling</Title>
     <DXESlider
@@ -176,8 +173,6 @@ export default function DXEOpEditor(props: {
       selectedValue={getVal('Kbd Lev Scl R Curve')}
       onValueChanged={setValAsChangeEnd('Kbd Lev Scl R Curve')}
       helpItem='op.kbdLevelScaling' />
-    
-    {/* <Space h="sm"/> */}
     
   </div>
   );

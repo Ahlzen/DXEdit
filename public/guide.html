@@ -316,14 +316,14 @@
   </section>
 
   <section id="modSens">
-    <h3>Modulation Sensitivity</h3>
+    <h2>Modulation Sensitivity</h2>
     <p>
       Determines the overall sensitivity of all Pitch Modulation (vibrato)
       and Amplitude Modulation (tremolo) with real-time controllers
       such as Mod Wheel and Aftertouch.
     </p>
     <p class="furtherinfo">
-      NOTE: For controllers (such as Mod Wheel or Aftertough) to produce
+      NOTE: For controllers (such as Mod Wheel or Aftertouch) to produce
       modulation, this setting must be
       greater than 0, <em>and</em> the Range and Destination for the
       controller must be turned up and enabled on the
@@ -332,14 +332,14 @@
   </section>
 
   <section id="keyTranspose">
-    <h3>Key Transpose</h3>
+    <h2>Key Transpose</h2>
     <p>
       Transposes the entire voice in semitones, up to 2 octaves up or down.
     </p>
   </section>
 
   <section id="pitchEnv">
-    <h3>Pitch Envelope</h3>
+    <h2>Pitch Envelope</h2>
     <p>
       Envelope for controlling the relative pitch of all operators over time.
       A level of 50 results in no pitch change, where 0 and 99 results in
@@ -348,7 +348,7 @@
   </section>
 
   <section id="operators">
-    <h3>Operators</h3>
+    <h2>Operators</h2>
     <p>
       Use these controls to turn individual operators
       on and off, as well as select which operator is currently
@@ -357,58 +357,58 @@
   </section>
 
   <section id="op.amp">
-    <h3>Oscillator Amplitude</h3>
+    <h2>Operator Amplitude</h2>
     <p></p>
-    <h4>Output Level</h4>
+    <h3>Output Level</h3>
     <p>
-      This affects the overall amplitude of the oscillator.
+      This affects the overall amplitude of the operator.
       For a carrier, the higher the output level the louder
       it contributes to the final sound of the voice.
       For a modulator, the higher the output level the
       more it modulates the following carrier or modulator.
     </p>
-    <h4>Envelope</h4>
+    <h3>Envelope</h3>
     <p>
-      Controls the amplitude of the oscillator over time,
+      Controls the amplitude of the operator over time,
       similar to the amplitude envelope of most synthesizers.
     </p>
   </section>
 
   <section id="op.freq">
-    <h3>Oscillator Frequency</h3>
+    <h2>Operator Frequency</h2>
     <p>
-      The oscillator's frequency is determined by these
+      The operator's frequency is determined by these
       four settings, as well as settings common to all
-      oscillators of the voice, such as the pitch envelope,
+      operators of the voice, such as the pitch envelope,
       transpose and pitch modulation.
     </p>
-    <h4>Fixed Mode</h4>
+    <h3>Fixed Mode</h3>
     <p>
-      In <em>Fixed</em> mode, the oscillator's frequency
+      In <em>Fixed</em> mode, the operator's frequency
       is the same regardless of the pressed key, and is set
       directly using the coarse and fine controls.
     </p>
     <p>
       <em>Coarse</em> sets the range of available
-      frequencies, and <em>Fine</em> sets the oscillator's
+      frequencies, and <em>Fine</em> sets the operator's
       actual frequency.
     </p>
 
-    <h4>Ratio Mode</h4>
+    <h3>Ratio Mode</h3>
     <p>
-      In <em>Ratio</em> mode, the oscillator's frequency
+      In <em>Ratio</em> mode, the operator's frequency
       is a particular ratio of (such as 2.0 times) the base
       frequency of the pressed key, set by the coarse
       and fine controls.
     </p>
     <p>
       Use the <em>Coarse</em> and <em>Fine</em> combined to
-      set the oscillator's ratio. For example, a ratio of
+      set the operator's ratio. For example, a ratio of
       1.5 means 1.5 times the fundamental frequency of the
       key played.
     </p>
 
-    <h4>Detune</h4>
+    <h3>Detune</h3>
     <p>
       Detune provides a very fine range of frequency adjustment.
       Multiple detuned carriers may generate effects similar
@@ -417,30 +417,126 @@
   </section>
 
   <section id="op.kbdLevelScaling">
-    <h3>Keyboard Level Scaling</h3>
+    <h2>Keyboard Level Scaling</h2>
     <p>
-      TODO
+      With <em>Keyboard Level Scaling</em> you can vary the output
+      level of the operator depending on which key is pressed.
+      Used on a carrier, this can make the voice louder or softer
+      at the high or low end of the keyboard. Used on a modulator, this
+      can alter the timbre across the span of the keyboard.
     </p>
-    <h4>Break Point</h4>
-    <h4>Depth</h4>
-    <h4>Curve</h4>
+    <p>
+      To apply Keyboard Level Scaling, you first pick a <em>Break Point</em>.
+      <em>Left Depth</em> and <em>Right Depth</em> then determine how much the level
+      is scaled below the Break Point (Left Depth) and above the Break Point (Right Depth).
+      The greater the depth, and the further from the Break Point,
+      the more the level is scaled.
+    </p>
+    <h3>Curve</h3>
+    <p>
+      With a linear curve, the level is scaled linearly with distance from the Break Point,
+      whereas with an exponential curve, the level is scaled more dramatically the further
+      from the Break Point (as is typically the case with physical instruments).
+    </p>
   </section>
 
   <section id="op.kbdRateScaling">
-    TODO: Keyboard Rate Scaling
+    <h2>Keyboard Rate Scaling</h2>
+    <p>
+      If more than 0, the operator's envelope runs faster with
+      higher notes, similar to many types of real-world instruments.
+    </p>
   </section>
 
   <section id="op.ampModSens">
-    TODO: Op.ampModSens
+    <h2>Amplitude Modulation Sensitivity</h2>
+    <p>
+      Determines how sensitive this operator is to amplitude modulation.
+      Use this (per operator) together with LFO Amplitude Modulation Depth
+      (overall) to generate amplitude modulation effects such as Tremolo.
+    </p>
   </section>
 
   <section id="op.kbdVelSens">
-    TODO: Op.KbdVelSens
+    <h2>Keyboard Velocity Sensitivity</h2>
+    <p>
+      With a <em>Keyboard Velocity Sensitivity</em> greater than 0,
+      hitting a key lightly produces a lower output level
+      for this operator.
+    </p>
   </section>
 
 </article>
 
 <article id="librarian">
   <h1>Librarian</h1>
-  <p>Guide text for Librarian...</p>
+  <p>
+    Use the <em>Librarian</em> to load, store and organize your voices and banks.
+  </p>
+  <section id="settings">
+    <h2>View / Settings</h2>
+    <h3>Auto-Play Selected Voice</h3>
+    <p>
+      When checked, voices are send to the devices as soon as they
+      are selected. This allows for quick preview of voices, but
+      note that this will overwrite any unsaved edits on the device.
+    </p>
+    <h3>Group by Bank</h3>
+    <p>
+      If checked, voices are grouped by the bank that they belong to
+      (if any). When unchecked, all matching voices are shown in a
+      single list.
+    </p>
+  </section>
+  <section id="filter">
+    <h2>Filter</h2>
+    <p>
+      Use the text box to search voices and banks by full or partial name.
+      For example, entering "piano" will show only voice/bank names
+      with names containing "piano".
+    </p>
+    <h3>Starred only</h3>
+    <p>
+      If checked, only starred items are shown. If checked with nothing in
+      the name filter, all starred items are shown.
+    </p>
+  </section>
+  <section id="voiceList">
+    <h2>Voice List</h2>
+    <p>
+      The voice list shows all voices stored on your browser/device
+      that match the current filters (or all
+      voices/banks if no filters are specified).
+    </p>
+    <p>
+      You can add a bank or voice by dragging and dropping a Sysex file (.syx)
+      onto the voice list.
+    </p>
+    <p>
+      Click/tap an item to select or star it.
+    </p>
+  </section>
+  <section id="voiceDetails">
+    <h2>Voice Details</h2>
+    <h3>Edit</h3>
+    <p>
+      The <em>Edit</em> button opens the selected voice in the editor.
+    </p>
+    <h3>Download</h3>
+    <p>
+      The <em>Download</em> button downloads and lets you save the selected
+      voice as a Sysex file (.syx).
+    </p>
+  </section>
+  <section id="bankDetails">
+    <h2>Bank Details</h2>
+    <h3>Send</h3>
+    <p>
+      The <em>Send</em> button sends the selected bank to the connected device.
+    </p>
+    <h3>Download</h3>
+    <p>
+      The <em>Download</em> button downloads and lets you save the selected
+      bank as a Sysex file (.syx).
+  </section>
 </article>

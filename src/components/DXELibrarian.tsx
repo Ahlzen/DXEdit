@@ -7,6 +7,7 @@ import { VoiceData } from "../midi/VoiceData";
 import { buildOneVoiceBulkSysex } from "../midi/DX7";
 import { db, getVoiceBankById } from "../midi/database";
 import type { VoiceBank } from "../midi/VoiceBank";
+import { useHelp } from "./HelpContext";
 
 export function DXELibrarian(props: {
   midiChannel: number,
@@ -24,6 +25,8 @@ export function DXELibrarian(props: {
   const [starredOnly, setStarredOnly] = useState<boolean>(false);
   const [autoPlaySelected, setAutoPlaySelected] = useState<boolean>(false);
   const [groupByBank, setGroupByBank] = useState<boolean>(true);
+  
+  const { openHelpItem } = useHelp();
 
   function handleVoiceSelected(voiceId: number | null) {
     props.onBankSelected?.(null);
@@ -86,7 +89,7 @@ export function DXELibrarian(props: {
       <Group align="top" gap="xl" mb="md" className="librarianTopControls">
 
         {/* View / Settings */}
-        <Stack mt="md">
+        <Stack mt="md" onMouseEnter={(_) => openHelpItem('librarian.settings')}>
           <Title order={2} mb="md">
             View / Settings
           </Title>
@@ -104,7 +107,7 @@ export function DXELibrarian(props: {
         </Stack>
       
         {/* Search/Filter */}
-        <Stack mt="md">
+        <Stack mt="md" onMouseEnter={(_) => openHelpItem('librarian.filter')}>
           <Title order={2} mb="md">
             Search and Filter
           </Title>

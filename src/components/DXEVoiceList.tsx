@@ -4,6 +4,7 @@ import { Title } from "@mantine/core";
 import { starVoiceItem, starVoiceBank } from "../midi/database";
 
 import './DXEVoiceList.css';
+import { useHelp } from "./HelpContext";
 
 export function DXEVoiceList(props: {
   searchPhrase: string | undefined,
@@ -15,6 +16,7 @@ export function DXEVoiceList(props: {
   onBankSelected: (bankId: number | null) => void
   })
 {
+  const { openHelpItem } = useHelp();
   const searchPhrase = props.searchPhrase?.trim().toLowerCase();
 
   // Get voices
@@ -50,7 +52,7 @@ export function DXEVoiceList(props: {
 
   if (props.groupByBank) {
       return (
-      <div className="voiceListArea voiceBankList">
+      <div className="voiceListArea voiceBankList" onMouseEnter={(_) => openHelpItem('librarian.voiceList')}>
         {filteredBanks?.map((bank) => (
           <section key={bank.id} className={"voiceBank " + (props.selectedBankId === bank.id ? 'selected' : '')}>
             <Title order={3} className="bankName"
@@ -88,7 +90,7 @@ export function DXEVoiceList(props: {
   else
   {
     return (
-      <div className="voiceListArea ungroupedVoiceList">
+      <div className="voiceListArea ungroupedVoiceList" onMouseEnter={(_) => openHelpItem('librarian.voiceList')}>
         {(voices ?? []).map((voice) => (
           <div key={voice.id}
             className={"voiceItem " + (props.selectedVoiceId === voice.id ? 'selected' : '')}

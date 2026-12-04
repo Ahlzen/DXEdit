@@ -3,6 +3,7 @@ import { FileArrowDownIcon, FadersHorizontalIcon } from '@phosphor-icons/react';
 import { Text, Stack, Group, Title, Button } from "@mantine/core";
 import { db, starVoiceItem } from "../midi/database";
 import './DXEVoiceList.css';
+import { useHelp } from "./HelpContext";
 
 export function DXEVoiceDetails(props: {
     voiceId: number | null,
@@ -10,6 +11,8 @@ export function DXEVoiceDetails(props: {
     onVoiceDownload: (voiceId: number) => void,
   })
 {
+  const { openHelpItem } = useHelp();
+  
   function handleEditButtonClick() {
     if (props.voiceId !== null) {
       props.onVoiceEdit?.(props.voiceId);
@@ -30,7 +33,8 @@ export function DXEVoiceDetails(props: {
     [voice?.bankId]);
 
   return (
-    <div className="voiceDetails">
+    <div className="voiceDetails"
+    onMouseEnter={(_) => openHelpItem('voiceDetails')} >
       {voice && (
         <Stack mt="md">
           <Title order={2}>Voice Details</Title>
