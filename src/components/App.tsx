@@ -43,7 +43,7 @@ export default function App()
   const [guideHtml, setGuideHtml] = useState<Record<string, string>>({});
 
   const [currentHelpKey, setCurrentHelpKey] = useState<string|null>(null);
-  const [contextSensitiveHelp, setContextSensitiveHelp] = useState<boolean>(false);
+  const [contextSensitiveHelp, setContextSensitiveHelp] = useState<boolean>(true);
 
   // Voice editor state
   const [isTimeEgMode, setIsTimeEgMode] = useState<boolean>(
@@ -157,7 +157,14 @@ export default function App()
    * If null, help is closed.
    * If undefined, no action.
    */
-  function handleOpenHelpItem(helpItemId: string|null|undefined) {
+  function handleOpenHelpItem(
+    helpItemId: string|null|undefined,
+    isContextSensitive: boolean = true)
+  {
+    if (isContextSensitive && !contextSensitiveHelp) {
+      return;
+    }
+
     if (helpItemId === undefined)
       return;
     if (helpItemId === null) {
@@ -167,36 +174,21 @@ export default function App()
       let key: string = helpItemId;
       if (Object.hasOwn(guideHtml, key)) {
         setCurrentHelpKey(key);
-        setGuideVisible(true);
+        if (!isContextSensitive) {
+          setGuideVisible(true);
+        }
       }
       else {
         key = `${activeTab}.${helpItemId}`;
         if (Object.hasOwn(guideHtml, key)) {
           setCurrentHelpKey(key);
-          setGuideVisible(true);
+          if (!isContextSensitive) {
+            setGuideVisible(true);
+          }
         }
       }
     }
   }    
-    
-
-
-
-  //   // try a specific section
-  //   let key = `${articleId}.${sectionId}`;
-  //   if (!Object.hasOwn(guideHtml, key)) {
-  //     // not found. try full article
-  //     key = articleId ?? "";
-  //     if (!Object.hasOwn(guideHtml, key)) {
-  //       key = "";
-  //     }
-  //   }    
-  //   setCurrentHelpKey(key);
-  //   if (articleId !== null) {
-  //     setGuideVisible(true);
-  //   }
-  //   console.log("App: handleOpenHelpSection(): " + articleId);
-  // }
 
   function handleContextSensitiveHelpChanged(contextSensitiveHelp: boolean) {
     setContextSensitiveHelp(contextSensitiveHelp);

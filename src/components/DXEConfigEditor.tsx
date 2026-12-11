@@ -92,11 +92,11 @@ export function DXEConfigEditor(props: {
       </Group>
 
       <Title order={2}>Guides</Title>
-      <Button onClick={() => openHelpItem('settingUpDX7')}
+      <Button onClick={() => openHelpItem('settingUpDX7', false)}
         leftSection={<QuestionIcon size={18} />}>
         Setting up DX7
       </Button>
-      <Button onClick={() => openHelpItem('settingUpDX7II')}
+      <Button onClick={() => openHelpItem('settingUpDX7II', false)}
         leftSection={<QuestionIcon size={18} />}>
         Setting up DX7II
       </Button>
