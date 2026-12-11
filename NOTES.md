@@ -31,8 +31,8 @@
 - [ ] Algorithm structure chart: levels, freq, feedback, EGs. Select/solo/mute.
 - [ ] Responsive UI (Group)
 - [x] Implement history/undo/redo.
-- [ ] Doc: Add instructions for setting up DX7 (and other devices)
-- [ ] Doc: Add interactive help/documentation for editor and settings
+- [x] Doc: Add instructions for setting up DX7 (and other devices)
+- [x] Doc: Add interactive help/documentation for editor and settings
 - [ ] UI: Create own icons for tabs etc.
 - [ ] UI: Fix color scheme
 - [ ] UI: Fix spacing, ensure works on various devices
