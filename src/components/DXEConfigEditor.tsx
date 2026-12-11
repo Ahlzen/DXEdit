@@ -33,55 +33,57 @@ export function DXEConfigEditor(props: {
   return (
   <Group justify='flex-start' align='top' gap='xl' grow={false}>
 
+    <div id="midiSettings" onMouseEnter={() => openHelpItem('settings.midi')}>
     <Stack align='stretch' gap='lg' mt='lg'>
-      <Title order={2}>MIDI Settings</Title>
-      <DXEMidiPortSelector
-        title="MIDI Input"
-        description='From MIDI Out of DX/TX.'
-        portNames={props.midiInPortNames}
-        selectedPortName={props.midiIn}
-        onPortChanged={props.onMidiInChanged} />
-      <DXEMidiPortSelector 
-        title="MIDI Output"
-        description='To MIDI In of DX/TX.'
-        portNames={props.midiOutPortNames}
-        selectedPortName={props.midiOut}
-        onPortChanged={props.onMidiOutChanged} />
-      <DXEMidiPortSelector
-        title="Controller Input"
-        description='Optional. Input from this port is sent to MIDI Output.'
-        portNames={props.midiInPortNames}
-        selectedPortName={props.controllerIn}
-        onPortChanged={props.onControllerInChanged} />
+      
+        <Title order={2}>MIDI Settings</Title>
+        <DXEMidiPortSelector
+          title="MIDI Input"
+          description='From MIDI Out of DX/TX.'
+          portNames={props.midiInPortNames}
+          selectedPortName={props.midiIn}
+          onPortChanged={props.onMidiInChanged} />
+        <DXEMidiPortSelector 
+          title="MIDI Output"
+          description='To MIDI In of DX/TX.'
+          portNames={props.midiOutPortNames}
+          selectedPortName={props.midiOut}
+          onPortChanged={props.onMidiOutChanged} />
+        <DXEMidiPortSelector
+          title="Controller Input"
+          description='Optional. Input from this port is sent to MIDI Output.'
+          portNames={props.midiInPortNames}
+          selectedPortName={props.controllerIn}
+          onPortChanged={props.onControllerInChanged} />
 
-      <DXESlider
-        title="MIDI Channel"
-        selectedValue={props.midiChannel}
-        maxValue={15}
-        onValueChanged={props.onMidiChannelChanged}
-        valueFormatter={formatMidiChannel} />
+        <DXESlider
+          title="MIDI Channel"
+          selectedValue={props.midiChannel}
+          maxValue={15}
+          onValueChanged={props.onMidiChannelChanged}
+          valueFormatter={formatMidiChannel} />
 
-      <Group>
-      <Text className='col1'>MIDI Test</Text>
-      <Button onClick={handleSendNoteOnOff}>
-        Play Note
-      </Button>
-      </Group>
+        <Group>
+          <Text className='col1'>MIDI Test</Text>
+          <Button onClick={handleSendNoteOnOff}>
+            Play Note
+          </Button>
+        </Group>
 
-      <Group>
-      <Text className='col1'>Utility</Text>
-      <Button onClick={handleAllNotesOff}>
-        All Notes Off
-      </Button>
-      </Group>
-
-
+        <Group>
+          <Text className='col1'>Utility</Text>
+          <Button onClick={handleAllNotesOff}>
+            All Notes Off
+          </Button>
+        </Group>
+      
     </Stack>
+    </div>
 
     <Stack gap='lg' mt='lg'>
 
       <Title order={2}>Editor Settings</Title>
-      <Group>
+      <Group onMouseEnter={() => openHelpItem('settings.editor')}>
         <Text className='col1'>Envelopes</Text>
         <Switch
           label="Use Time instead of Rate"

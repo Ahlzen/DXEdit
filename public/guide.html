@@ -179,7 +179,55 @@
 
 <article id="settings">
   <h1>Settings</h1>
-  <p>Guide text for settings…</p>
+  <section id="midi">
+    <h2>MIDI Settings</h2>
+    <h3>MIDI Input</h3>
+    <p>
+      Select the MIDI input port to use for receiving MIDI messages
+      from the DX7 or other MIDI devices.
+    </p>
+    <h3>MIDI Output</h3>
+    <p>
+      Select the MIDI output port to use for sending MIDI messages
+      to the DX7 or other MIDI devices.
+    </p>
+    <h3>Controller Input</h3>
+    <p>
+      Optional. If you use a separate MIDI controller and want
+      to use it to control the DX7, select the MIDI input port
+      it's connected to here.
+      Any MIDI messages received here will be sent to the
+      DX7 (or other device) via the selected MIDI Output port.
+      Otherwise, this can be left blank.
+    </p>
+    <h3>MIDI Channel</h3>
+    <p>
+      Set the MIDI channel here to the same MIDI channel that the
+      DX7 (or other device) is configured for. Typically this
+      is set to channel 1.
+      <!-- TODO: Add link to the DX7 midi config section -->
+    </p>
+  </section>
+  <section id="editor">
+    <h2>Editor Settings</h2>
+    <h3>Envelopes</h3>
+    <p>
+      This setting switches between different ways of editing the
+      pitch and operator level envelopes.
+    </p>
+    <p>
+      On the DX7, the length of each envelope segment is expressed
+      as a rate, i.e. higher value results in a shorter segment.
+    </p>
+    <p>
+      If <em>Use Time instead of Rate</em> is enabled, envelope
+      segement lengths are expressed in time instead of rate,
+      where a higher value results in a longer segment.
+      This is different from when editing directly on the DX7, but
+      may be more intuitive as is more similar to how most other
+      synthesizers work.
+    </p>
+    </section>
 </article>
 
 <article id="performance">
