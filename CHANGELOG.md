@@ -4,6 +4,7 @@
 * MIDI Echo (Controller In -> MIDI Out) works.
 * Added Multi-step Undo/Redo.
 * Added DX Edit logo.
+* Context-sensitive guide/help for all controls and parameters.
 
 Internal
 * Factored out VoiceData / VoiceEditor logic.
