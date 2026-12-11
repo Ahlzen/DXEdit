@@ -184,16 +184,127 @@
 
 <article id="performance">
   <h1>Performance Parameters</h1>
-  <p>Guide text for Performance Parameters…</p>
+  <p>
+    Performance parameters are settings that affect the way
+    the DX7 it is played and how it responds to controllers such
+    as Pitch Bend, Mod Wheel and Aftertouch.
+  </p>
+  <p>
+    Performance parameter changes are global and remain
+    until changed.
+    They are NOT saved with the voice.
+  </p>
+  <section id="voiceMode">
+    <h2>Voice Mode</h2>
+    <p>
+      This setting determins whether the DX7 is polyphonic
+      or monophonic..
+    </p>
+    <h3>Poly</h3>
+    <p>
+      In <em>Poly</em> (polyphonic) mode, the DX7 can play
+      multiple notes at once.
+      The original DX7 is 16-note polyphonic in this mode.
+    </p>
+    <h3>Mono</h3>
+    <p>
+      In <em>Mono</em> (monophonic) mode, the DX7 plays
+      only a single note at a time.
+      If multiple keys are pressed, the note will play with
+      the pitch of the last key pressed.
+    </p>
+  </section>
+  <section id="pitchBend">
+    <h2>Pitch Bend</h2>
+    <p>
+      These settings together determine the behavior of
+      the pitch bend wheel.
+    </p>
+    <h3>Range</h3>
+    <p>
+      This setting determines how many semitones
+      the pitch changes with the pitch bend wheel fully up or down.
+    </p>
+    <h3>Step</h3>
+    <p>
+      If greater than 0, the the pitch changes in discrete steps of
+      this many semitones. If 0 (default), the pitch changes smoothly.
+    </p>
+  </section>
+  <section id="portamento">
+    <h2>Portamento</h2>
+    <p>
+      Portamento is a continuous glide in pitch from one note to another.
+      When enabled, the DX7 glides the pitch from the previous note to the
+      new note when a key is pressed.
+    </p>
+    <h3>Time</h3>
+    <p>
+      The greater the portamento time, the slower the glide from one note's
+      pitch to another. If 0 (default), portamento is disabled.
+    </p>
+    <h3>Mode</h3>
+    <p>
+      The behavior of portamento/legato depends on whether you
+      are in Mono (monophonic) or Poly (polyphonic) voice mode.
+    </p>
+    <h4>Portamendo mode (in Poly voice mode)</h4>
+    <p>
+      With <em>Sustain: Key pitch retain</em>, any sustained notes (held, or with
+      sustain pedal) retain their pitch. New notes glide from the previous note's pitch.
+    </p>
+    <p>
+      With <em>Sustain: Key Pitch Follow</em>, sustained notes glide to the pitch
+      of the new note.
+    </p>
+    <h4>Portamento mode (in Mono voice mode)</h4>
+    <p>
+      With <em>Fingered portamento</em>, portamento is applied only when a new note is
+      played while the previous note is still held down (i.e. to overlapping notes).
+    </p>
+    <p>
+      With <em>Full time portamento</em>, portamento is applied whenever a new note is
+      played, regardless of whether the previous note is still held down.
+    </p>
+    <h3>Glissando</h3>
+    <p>
+      With Glissando enabled, the glide between notes is in discrete steps
+      instead of continuous (smooth).
+    </p>
+  </section>
+
+  <section id="controllers">
+    <h2>Controllers</h2>
+    <p>
+      For each of the DX7's real-time controllers (Mod Wheel, Aftertouch,
+      Foot Control and Breath Controller), you can control their intensisty
+      and assign destinations (what they affect) here.
+    </p>
+    <h3>Range</h3>
+    <p>
+      The higher this value, the more the controller will affect (modulate)
+      the assigned destination(s). A value of 0 (or no assigned destinations)
+      will completely turn off the controller.
+    </p>
+    <h4>Assign</h4>
+    <p>
+      This assigns the controller to one or more modulation destinations.
+      For example, to produce vibrato (pitch modulation) on aftertouch,
+      check "Pitch" on "Aftertouch", and set the range (amount) as
+      desired.
+    </p>
+    <p>
+      If assigned to multiple destinations, the same controller affects
+      all the selected destinations simulatneously.
+    </p>
+  </section>
+
+  </p>
 </article>
 
 <article id="edit">
   <h1>Voice Editor</h1>
-  <p>NOTE: Work in progress</p>
-  <p>NOTE: Some descriptions are from the DX7 Operation Manual.</p>
-
-  <h2>Common Voice Parameters</h2>
-  
+  <h2>Common Voice Parameters</h2> 
   <section id="voiceName">
     <h3>Voice Name</h3>
     <p>

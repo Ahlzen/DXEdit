@@ -1,4 +1,5 @@
 import { Stack, Title } from '@mantine/core';
+import { useHelp } from './HelpContext';
 
 import DXESlider from './DXESlider.tsx';
 import DXECheckBoxGroup from './DXECheckBoxGroup.tsx';
@@ -10,8 +11,11 @@ export default function DXEPerformanceControlEditor(props: {
   assignValue: number,
   onAssignChanged: (value: number) => void})
 {
+  const { openHelpItem } = useHelp();
+
   return (
-    <Stack className='performanceControlEditor'>
+    <Stack className='performanceControlEditor'
+      onMouseEnter={() => openHelpItem('performance.controllers')}>
       <Title order={3}>{props.title}</Title>
       <DXESlider
         title="Range"

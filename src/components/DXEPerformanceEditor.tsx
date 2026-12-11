@@ -27,6 +27,7 @@ export function DEXPerformanceEditor(props: {
           title="Voice mode"
           options={{ "Poly": 0, "Mono": 1 }}
           selectedValue={props.perfParams.monoMode}
+          helpItem='performance.voiceMode'
           onValueChanged={(v) => handlePerformanceParamChanged('monoMode', v, true)} />
         
         <Title order={3}>Pitch Bend</Title>
@@ -34,12 +35,14 @@ export function DEXPerformanceEditor(props: {
           title="Range"
           selectedValue={props.perfParams.pitchBendRange}
           maxValue={12}
+          helpItem='performance.pitchBend'
           onValueChanged={(v,ce) => handlePerformanceParamChanged('pitchBendRange', v, ce)}
           valueFormatter={formatSemitones} />
         <DXESlider
           title="Step"
           selectedValue={props.perfParams.pitchBendStep}
           maxValue={12}
+          helpItem='performance.pitchBend'
           onValueChanged={(v,ce) => handlePerformanceParamChanged('pitchBendStep', v, ce)} />
 
         <Title order={3}>Portamento</Title>
@@ -47,16 +50,19 @@ export function DEXPerformanceEditor(props: {
           title="Time"
           selectedValue={props.perfParams.portamentoTime}
           maxValue={99}
+          helpItem='performance.portamento'
           onValueChanged={(v,ce) => handlePerformanceParamChanged('portamentoTime', v, ce)} />
         <DXERadioGroup
           title='Mode'
           options={{'Retain': 0, 'Follow': 1}}
           selectedValue={props.perfParams.portamentoMode}
+          helpItem='performance.portamento'
           onValueChanged={(v) => handlePerformanceParamChanged('portamentoMode', v, true)} />
         <DXERadioGroup
           title='Glissando'
           options={{'Off': 0, 'On': 1}}
           selectedValue={props.perfParams.glissando}
+          helpItem='performance.portamento'
           onValueChanged={(v) => handlePerformanceParamChanged('glissando', v, true)} />
       </Stack>
 
