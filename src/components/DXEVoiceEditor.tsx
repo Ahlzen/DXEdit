@@ -98,8 +98,12 @@ export function DXEVoiceEditor(props: {
   return (
     <>
     <Group gap='md' mt='md'>
-      <Button onClick={handleInitVoice}>Init Voice (reset to default)</Button>
-      <Button onClick={handleSendAll}>Send All to Device (synchronize)</Button>
+      <Button onClick={handleInitVoice} onMouseEnter={() => openHelpItem('edit.initVoice')}>
+        Init Voice (reset to default)
+      </Button>
+      <Button onClick={handleSendAll} onMouseEnter={() => openHelpItem('edit.sendAll')}>
+        Send All to Device (synchronize)
+      </Button>
       <Space w='md'/>
       <Button onClick={() => props.editor.undo()} disabled={undoLabel === null}
         leftSection={<ArrowArcLeftIcon />}>
