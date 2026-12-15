@@ -27,7 +27,7 @@
 - [x] Add Algorithm structure depictions
 - [x] Add algorithm picker chart
 - [x] Color code carriers/modulators (similar to OpSix)?
-- [ ] Fix Portamento Mode label (depends on voice mode mono or poly)
+- [x] Fix Portamento Mode label (depends on voice mode mono or poly)
 - [ ] Algorithm structure chart: levels, freq, feedback, EGs. Select/solo/mute.
 - [ ] Responsive UI (Group)
 - [x] Implement history/undo/redo.

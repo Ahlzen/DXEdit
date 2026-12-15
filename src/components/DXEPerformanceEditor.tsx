@@ -54,10 +54,16 @@ export function DEXPerformanceEditor(props: {
           onValueChanged={(v,ce) => handlePerformanceParamChanged('portamentoTime', v, ce)} />
         <DXERadioGroup
           title='Mode'
-          options={{'Retain': 0, 'Follow': 1}}
+          options={
+            props.perfParams.monoMode ? 
+              {'Fingered (overlapping only)': 0, 'Full-time (all notes)': 1} :
+              {'Sustain: Key pitch retain': 0, 'Sustain: Key pitch follow': 1}
+          }
           selectedValue={props.perfParams.portamentoMode}
+          separateLines={true}
           helpItem='performance.portamento'
           onValueChanged={(v) => handlePerformanceParamChanged('portamentoMode', v, true)} />
+        <Space h="sm"/>
         <DXERadioGroup
           title='Glissando'
           options={{'Off': 0, 'On': 1}}
